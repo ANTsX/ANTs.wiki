@@ -3,7 +3,7 @@ Release binaries are available from ANTs 2.4.1, and Windows binaries are availab
 
 # Supported platforms
 
-Binaries are compiled on Ubuntu (18.04, 20.04, 22.04), Centos7 (using devtoolset7), Mac OS (11 and 12) and Windows (Windows Server 2022). The builds use the default compiler for each platform.
+Binaries are compiled on Ubuntu (18.04, 20.04, 22.04), Centos7 (using devtoolset7), Mac OS (11 and 12) and Windows (Windows Server 2022). The builds use the default compiler on all platforms except Windows, which uses Visual Studio 19.
 
 The build is a default Superbuild. If you require custom build options (like VTK), you will need to build from source.
 
@@ -78,4 +78,4 @@ xattr -r -d com.apple.quarantine /opt/ants/bin/*
 
 The binaries are native Windows executables, but the scripts will require the relevant interpreters (mostly bash, some Perl). 
 
-If any Windows users would like to contribute more detailed instructions, please open an issue with details.
+Windows binaries require the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022) libraries. These are free to download for all users, you do not need a full Visual Studio installation.
