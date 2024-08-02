@@ -1,4 +1,4 @@
-Release binaries are available from ANTs 2.4.1, and Windows binaries are available from 2.4.4.
+Release binaries are available from ANTs 2.4.1, and Windows binaries are available from 2.4.4. Installation instructions are below for [Mac / Linux](#installing-binaries-mac-os-and-linux) and [Windows](#installing-binaries-windows)
 
 
 # Supported platforms
