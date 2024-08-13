@@ -2,6 +2,8 @@ This installation guide is for Linux and Mac users. Windows users who wish to in
 
 The instructions here will perform a "SuperBuild", which will automatically build the correct versions of ITK (required) and VTK (optional) for ANTs. Most ANTs users will find it easiest to use the SuperBuild. Advanced users can use [system ITK or VTK](https://github.com/ANTsX/ANTs/wiki/Compiling-ANTs-on-Linux-and-Mac-OS#using-system-itk-or-vtk).
 
+If you navigated directly to this page, you might be interested in other options for [installing ANTs](https://github.com/ANTsX/ANTs/wiki#installing-ants) without needing to compile from source.
+
 # SuperBuild quick reference
 
 A downloadable script to build and install ANTs locally is [available here](https://github.com/cookpa/antsInstallExample).
