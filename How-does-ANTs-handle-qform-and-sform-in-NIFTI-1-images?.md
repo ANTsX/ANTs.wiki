@@ -58,4 +58,4 @@ With ANTs 2.5.0 or later, advanced users may set
 export ITK_NIFTI_SFORM_PERMISSIVE=1
 ```
 
-to enable ITK to correct the sform upon read. A warning will be generated in this case, and the sform transform will be adjusted as needed.
+to enable ITK to correct the sform upon read. A warning will be generated in this case, and the sform transform will be adjusted as needed. This should only be used if you are sure your axes are close to orthogonal, and shear is minimal.
