@@ -43,6 +43,11 @@ The code for computing the transform to physical space is here: [itkNiftiImageIO
 In rare cases, the qform and sform code may both be NIFTI_XFORM_UNKNOWN. This is only for reading legacy ANALYZE files. In this case, neither sform nor qform is used, and the ANALYZE orientation codes will be used to define the rotation. The translation is set to zero. This is not recommended and NIFTI images should be used wherever possible. Take extra care to check correctness of processing and output when handling ANALYZE images.
 
 
+## Graphical summary
+
+![Flow chart for ITK NIFTI read heuristic](images/itk_qform_sform_heuristic.png)
+
+
 ## How NIFTI-1 transforms are written
 
 Both the sform and qform parts of the NIFTI header are populated with the rotation and translation of the output space, and both the qform and sform codes are set to NIFTI_XFORM_SCANNER_ANAT. The spacing is encoded in the pixdim and the srow matrix. Transforms to other spaces (eg, MNI space) are not preserved.
