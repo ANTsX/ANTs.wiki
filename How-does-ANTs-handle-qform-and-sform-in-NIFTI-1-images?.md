@@ -43,10 +43,12 @@ The code for computing the transform to physical space is here: [itkNiftiImageIO
 In rare cases, the qform and sform code may both be NIFTI_XFORM_UNKNOWN. This is only for reading legacy ANALYZE files. In this case, neither sform nor qform is used, and the ANALYZE orientation codes will be used to define the rotation. The translation is set to zero. This is not recommended and NIFTI images should be used wherever possible. Take extra care to check correctness of processing and output when handling ANALYZE images.
 
 
-## Graphical summary
+## Graphical summary (click to enlarge)
 
-![Flow chart for ITK NIFTI read heuristic](images/itk_qform_sform_heuristic.png)
+[![Flow chart for ITK NIFTI read heuristic](images/itk_qform_sform_heuristic.png)](images/itk_qform_sform_heuristic.png)
 
+This flow chart is based on my (@cookpa) interpretation of the read behavior as of ITK 5.4.0. If you discover any exceptions or errors, please open an issue using the "Other questions" template and let me know. You can also test directly using ITK's python package or SimpleITK - they should produce the same answers for the direction matrix, origin and spacing as ANTs does.
+ 
 
 ## How NIFTI-1 transforms are written
 
