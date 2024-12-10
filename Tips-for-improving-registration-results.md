@@ -6,7 +6,9 @@
 
 * Check the images have the same basic orientation. The exact position and orientation will vary (eg, due to head position) but they should not be upside down or back to front, and both the fixed and moving images should agree on left-right orientation. You can check this with [ITK-SNAP](http://itksnap.org), which uses the same ITK I/O as ANTs.
 
-* Provide a good initialization for affine registration with `-r`, if that is insufficient use `antsAI`. 
+* Provide a good initialization for affine registration with `-r`, if that is insufficient use `antsAI`. If the images are already aligned in physical space (test by loading both into ITK-SNAP and look at the cursor positions), use an identity initial transform.
+
+* Ensure you are not downsampling and / or smoothing the images too much, especially if the FOV / resolution of the fixed and moving image differ (eg, BOLD slab registered to whole-brain T1w).  
 
 * Provide a good initialization for deformable registration by running rigid and affine stages first. 
 
