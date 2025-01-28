@@ -151,9 +151,9 @@ antsRegistrationSyN.sh
 should print out the usage for that script. You can put the above variable definitions in your shell initialization file, so future sessions will have them set automatically. On a Mac, this is usually `~/.profile`, on Linux `~/.bash_profile`.
 
 
-## ANTSPATH (deprecated in v2.5.0)
+### ANTSPATH (deprecated in v2.5.0)
 
-ANTs scripts prior to v2.5.0 require `ANTSPATH` as well as PATH, where `ANTSPATH` points to the bin directory **including a trailing slash**.
+ANTs scripts prior to v2.5.0 require `ANTSPATH` as well as PATH, where `ANTSPATH` points to the bin directory **including a trailing slash**. You can skip this step if you are building anything newer than v2.5.0.
 
 ```
 export ANTSPATH=/opt/ants/bin/
