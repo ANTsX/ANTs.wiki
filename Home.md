@@ -14,7 +14,7 @@ There are several options to install ANTs.
 
 Release binaries are available for Mac, Linux, and Windows: see the [binary installation instructions](https://github.com/ANTsX/ANTs/wiki/Installing-ANTs-release-binaries). 
 
-ANTs since 2.4.4 is available [via Conda](https://anaconda.org/aramislab/ants), thanks to Ghislain Vaillant.
+ANTs 2.4.4 is available [via Conda](https://anaconda.org/aramislab/ants), later versions available on [conda-forge](https://anaconda.org/conda-forge/ants). Thanks to Ghislain Vaillant for advancing conda compatibility.
 
 
 ### Docker
