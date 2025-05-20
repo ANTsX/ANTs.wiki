@@ -1,6 +1,8 @@
 # Important update 2025-05-20
 
-Bugs were identified and fixed in ReorientTensorImage. If you had non-identity direction matrices, reorientation from a displacement field was incorrect. If you update to the latest ANTs, you can now use `antsApplyTransforms -e 2` to both resample and reorient, no need to run `ReorientTensorImage`. If you still want / need to use `ReorientTensorImage`, you can now pass an HDF5 composite transform, which may perform better than a single displacement field for large rotations.
+Bugs were identified and fixed in ReorientTensorImage (https://github.com/ANTsX/ANTs/pull/1871). If you had non-identity direction matrices, reorientation from a displacement field was incorrect. If you update to the latest ANTs, you can now use `antsApplyTransforms -e 2` to both resample and reorient, no need to run `ReorientTensorImage`. If you still want / need to use `ReorientTensorImage`, you can now pass an HDF5 composite transform, which may perform better than a single displacement field for large rotations.
+
+Also, you can use the new `ImageMath` command FSLTensorToITK to import tensors from FSL's `dtifit`. If the tensor image has a positive determinant, the x-axis of the tensor will be reversed. This is necessary because ITK expects tensors to be stored in voxel coordinates, while FSL always expects "Radiological" orientation of bvecs and hence tensors, even if the image is not Radiological.
 
 This page will be updated and the fixes will be in a forthcoming release.
 
@@ -14,7 +16,7 @@ ANTs can read and write many file types supported by ITK, but for simplicity thi
 For all file types, two key things to check are correct component ordering of the tensor for that file type, and that the orientation of the tensors can be mapped to the physical space of the image using the rigid transform that ITK reads from the header.
 
 
-# Input requirements for NIFTI-1 images
+## Input requirements for NIFTI-1 images
 
 Moving image: `dt.nii.gz`
 Fixed image: `fixed.nii.gz`
