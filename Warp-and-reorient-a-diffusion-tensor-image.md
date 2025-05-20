@@ -1,3 +1,12 @@
+# Important update 2025-05-20
+
+Bugs were identified and fixed in ReorientTensorImage. If you had non-identity direction matrices, reorientation from a displacement field was incorrect. If you update to the latest ANTs, you can now use `antsApplyTransforms -e 2` to both resample and reorient, no need to run `ReorientTensorImage`. If you still want / need to use `ReorientTensorImage`, you can now pass an HDF5 composite transform, which may perform better than a single displacement field for large rotations.
+
+This page will be updated and the fixes will be in a forthcoming release.
+
+
+## Old instructions
+
 Warping and reorienting a diffusion tensor image is a two-stage process, because we must account for changes in orientation as well as displacement of location. Because tensor processing conventions vary substantially between software, we recommend testing your own data with large rotations (eg, rotate the reference image) and validating that the resulting reorientations of the tensors are correct.
 
 ANTs can read and write many file types supported by ITK, but for simplicity this page assumes diffusion tensors stored in NIFTI-1 format. 
