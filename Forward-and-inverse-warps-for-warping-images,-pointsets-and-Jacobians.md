@@ -259,8 +259,18 @@ This outputs the log of the Jacobian determinant in the fixed space.
 |     = 0      | None                       |
 |     > 0      | Contracting                |
 
-Simple example data and code [here](https://github.com/cookpa/jacobianExample), a more
-complex example [here](https://github.com/stnava/jacobianTests).
+Example data and code [here](https://github.com/cookpa/jacobianExample).
+
+**Update 2025-05-29** A bug affecting Jacobian determinants in some data is fixed in [#1887](https://github.com/ANTsX/ANTs/pull/1887). The "geometric" Jacobian calculation is not affected. If you used the command above, your results are not affected. If you ran without the geometric option, ie
+
+```
+CreateJacobianDeterminantImage 3 movingToFixed1Warp.nii.gz jacobian.nii.gz
+CreateJacobianDeterminantImage 3 movingToFixed1Warp.nii.gz jacobian.nii.gz 0 0
+CreateJacobianDeterminantImage 3 movingToFixed1Warp.nii.gz logJacobian.nii.gz 1
+CreateJacobianDeterminantImage 3 movingToFixed1Warp.nii.gz logJacobian.nii.gz 1 0
+```
+
+your data **might** be affected. Details in [#1884](https://github.com/ANTsX/ANTs/issues/1884).
 
 
 ## Warp naming convention in antsCorticalThickness.sh
