@@ -270,7 +270,7 @@ CreateJacobianDeterminantImage 3 movingToFixed1Warp.nii.gz logJacobian.nii.gz 1
 CreateJacobianDeterminantImage 3 movingToFixed1Warp.nii.gz logJacobian.nii.gz 1 0
 ```
 
-your data **might** be affected. Details in [#1884](https://github.com/ANTsX/ANTs/issues/1884).
+your data **might** be affected. Details in [#1884](https://github.com/ANTsX/ANTs/issues/1884#issuecomment-2920581849).
 
 
 ## Warp naming convention in antsCorticalThickness.sh
