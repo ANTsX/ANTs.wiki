@@ -32,17 +32,13 @@ To work with ANTs, the tensors should be in index space, such that a tensor can 
 dtifit -k dwi.nii.gz -o dti -m mask.nii.gz -r bvecs -b bvals --save_tensor
 ```
 
-This produces a tensor component image `dti_tensor.nii.gz` which is stored as a **4D** NIFTI image in upper-triangular order. This needs to be converted into a 5D lower-triangular image for ANTs by first splitting the 4D image into 3D components, and then labeling them by their matrix indices [xx,xy,xz,yy,yz,zz]. Then `ImageMath` can combine them into a NIFTI_SYMMATRIX image.
+This produces a tensor component image `dti_tensor.nii.gz` which is stored as a **4D** NIFTI image in upper-triangular order. This needs to be converted into a 5D lower-triangular image for ANTs. From ANTs 2.6.1, this can be done with
 
 ```
-ImageMath 4 dtiComp.nii.gz TimeSeriesDisassemble dti_tensor.nii.gz
-i=0 
-for index in xx xy xz yy yz zz; do
-   mv dtiComp100${i}.nii.gz dtiComp_${index}.nii.gz
-   i=$((i+1))
-done
-ImageMath 3 dtAnts.nii.gz ComponentTo3DTensor dtiComp_
+ImageMath 3 dtAnts.nii.gz FSLTensorToITK dti_tensor.nii.gz
 ```
+
+without splitting up the components.
 
 As stated [here](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/FAQ#What_conventions_do_the_bvecs_use.3F), FSL always requires a radiological (left-handed) coordinate system for bvecs, regardless of whether the DWI image is radiological or neurological. You can check the orientation of the data with:
 
@@ -50,7 +46,7 @@ As stated [here](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FDT/FAQ#What_conventions
 fslorient dwi.nii.gz
 ```
 
-If this reports `RADIOLOGICAL`, and output of `dtifit` looks correct in `fsleyes`, then the tensors should be compatible with ANTs. If `fslorient` reports `NEUROLOGICAL`, the bvecs still have to be radiological for FSL, but then image and bvec coordinate system will not agree and the tensors will not be correctly oriented by ANTs. 
+If `fslorient` reports `NEUROLOGICAL`, the bvecs still have to be radiological for FSL, but then image and bvec coordinate system will not agree. In that case, `ImageMath` will reverse the x-axis on import, so that the tensors are based in voxel coordinates as understood by ITK. This ensures that the tensors are correctly reoriented by `antsApplyTransforms`. You can reverse this operation in ImageMath with `ITKTensorToFSL`.
 
 
 ## Mrtrix
