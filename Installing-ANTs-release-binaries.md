@@ -12,6 +12,8 @@ The build is a default Superbuild. If you require custom build options (like VTK
 
 First unzip the archive to your desired install prefix, then set the environment variables. The archives contain `ants-{version}/[bin,lib]`. To simplify the instructions, we'll omit the version numbering below and assume we have `/opt/ants/[bin,lib]`.
 
+**Important**: the path `/opt/bin/ants` is just an example, you have to replace it in the commands below with where you unzipped ANTs. If you do not have administrator / root access, you probably can't write to /opt, /usr, etc.
+
 
 ## Set environment variable `PATH`
 
