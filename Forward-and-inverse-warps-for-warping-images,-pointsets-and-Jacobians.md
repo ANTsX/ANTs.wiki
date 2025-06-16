@@ -235,14 +235,12 @@ antsApplyTransformsToPoints \
   -t movingToFixed_1InverseWarp.nii.gz \
 ```
 
-The input and output to `antsApplyTransformsToPoints` is coordinates **in physical space
-as defined by ITK**. This may vary from the coordinate system defined by NIFTI or other
-file formats or software. Point sets should be carefully validated by users.
+The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+ physical space** used by ITK / DICOM. 
 [ANTsR](https://github.com/ANTsX/ANTsR/wiki/MNI-Coordinates-in-ANTsR-(and-ANTs)) has some
 capabilities to help with this. You can also use [ITK-SNAP](http://itksnap.org) to locate
-anatomical points and look up the [ITK
-coordinates](https://github.com/ANTsX/ANTs/wiki/Using-ITK-SNAP-with-ANTs#physical-space-coordinates)
-interactively.
+anatomical points. Note that recent versions of ITK-SNAP only report NIFTI (RAS+) coordinates,
+previous versions reported both NIFTI and ITK coordinates. To convert RAS+ to LPS+, negate the x and y coordinates. Again, these are
+physical coordinates, not index (voxel) coordinates.
 
 
 ## Computing the Jacobian
