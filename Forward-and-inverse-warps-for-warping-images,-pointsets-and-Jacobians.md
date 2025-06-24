@@ -211,6 +211,8 @@ series with `antsMotionCorr`, or extracting the first 3D volume with the
 
 ## Transforming a point set
 
+Point set transformations use the **opposite transform ordering compared to resampling images**. 
+
 Transform points from fixed to moving space:
 
 ```
@@ -235,10 +237,14 @@ antsApplyTransformsToPoints \
   -t movingToFixed_1InverseWarp.nii.gz \
 ```
 
-The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+ physical space** used by ITK / DICOM. 
-[ANTsR](https://github.com/ANTsX/ANTsR/wiki/MNI-Coordinates-in-ANTsR-(and-ANTs)) has some
-capabilities to help with this. You can also use [ITK-SNAP](http://itksnap.org) to locate
-anatomical points. Note that recent versions of ITK-SNAP only report NIFTI (RAS+) coordinates,
+The reason the transforms are reversed is that resampling an image from a moving space to a fixed space requires transforming points in the opposite direction. Internally, we begin with a regular voxel grid in the fixed space. For each point, we have to find where in the moving space it corresponds to, and compute some interpolated value. Conceptually, it's tempting to think of the moving image being "pushed", deformed into the fixed space. In reality, `antsApplyTransforms` is taking points in the fixed space and then figuring out where in the moving space to "pull" a value from. 
+
+With point set registrations, we aren't doing a "pull" operation, we are "pushing" points from one space to another and leaving them at their precise location in the other space. Thus we use the forward warps to move a point from fixed to moving space, and inverse warps to go the other way.
+
+### Point coordinate system
+
+The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+ physical space** used by ITK / DICOM. `LabelGeometryMeasures` will report the centroid of labeled regions in these coordinates. You can also use [ITK-SNAP](http://itksnap.org) to locate
+anatomical points on the "Info" tab of the image layer inspector. Note that recent versions of ITK-SNAP only report NIFTI (RAS+) coordinates,
 previous versions reported both NIFTI and ITK coordinates. To convert RAS+ to LPS+, negate the x and y coordinates. Again, these are
 physical coordinates, not index (voxel) coordinates.
 
