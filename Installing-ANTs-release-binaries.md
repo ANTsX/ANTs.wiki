@@ -64,13 +64,13 @@ to control the number of threads ANTs will use.
 
 Mac OS will prevent downloaded binaries from executing unless those binaries are signed. ANTs binaries are not signed because this capability requires a paid Apple Developer subscription.
 
-To run ANTs binaries, you will need to manually add them to the list of approved programs. This is most efficiently done in the terminal with
+To run ANTs binaries, you will need to manually add them to the list of approved programs. This is most efficiently done in the terminal. For older Macs, use
 
 ```
 spctl --add /opt/ants/bin/*
 ```
 
-If this doesn't work, try
+On Mac OS Sequoia, this command fails with the message `This operation is no longer supported.` Instead, do
 
 ```
 xattr -r -d com.apple.quarantine /opt/ants/bin/*
