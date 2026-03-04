@@ -243,12 +243,7 @@ With point set registrations, we aren't doing a "pull" operation, we are "pushin
 
 ### Point coordinate system
 
-The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+ physical space** used by ITK / DICOM. 
-
-
-### Further details on point sets
-
-More details and methods for finding coordinates from images here:
+The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+ physical space** used by ITK / DICOM. Input is CSV text files or binary MetaImage points. For more details, see:
 
 https://github.com/ANTsX/ANTs/wiki/Applying-transforms-to-point-data
 
