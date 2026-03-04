@@ -243,10 +243,14 @@ With point set registrations, we aren't doing a "pull" operation, we are "pushin
 
 ### Point coordinate system
 
-The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+ physical space** used by ITK / DICOM. `LabelGeometryMeasures` will report the centroid of labeled regions in these coordinates. You can also use [ITK-SNAP](http://itksnap.org) to locate
-anatomical points on the "Info" tab of the image layer inspector. Note that recent versions of ITK-SNAP only report NIFTI (RAS+) coordinates,
-previous versions reported both NIFTI and ITK coordinates. To convert RAS+ to LPS+, negate the x and y coordinates. Again, these are
-physical coordinates, not index (voxel) coordinates.
+The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+ physical space** used by ITK / DICOM. 
+
+
+### Further details on point sets
+
+More details and methods for finding coordinates from images here:
+
+https://github.com/ANTsX/ANTs/wiki/Applying-transforms-to-point-data
 
 
 ## Computing the Jacobian
