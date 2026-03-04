@@ -43,8 +43,10 @@ warps to go the other way.
 ## Point coordinate system
 
 The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+
-physical space** used by ITK / DICOM. This differs from NIFTI coordinates (RAS+).
+physical space** used by ITK / DICOM. This differs from NIFTI coordinates (RAS+). 
 ITK-SNAP, while based on ITK, also uses RAS+ coordinates for points.
+
+The units of the coordinates are millimeters.
 
 
 ## Input to antsApplyTransformsToPoints
