@@ -172,6 +172,6 @@ antsApplyTransformsToTRX \
 
 The input to this program is a [TRX](https://tee-ar-ex.github.io) file.
 
-TRX files store coordinates in RAS+ space. The RAS<->LPS conversion is performed automatically before and after the ANTs transform is applied.
+TRX files store coordinates in RAS+ space. Temporary RAS<->LPS conversion to apply the warps is performed internally.
 
 This program is new, and only available when building ANTs from source with ITK 6. It will become part of the main release of ANTs 3. Please validate output carefully and report any issues.
