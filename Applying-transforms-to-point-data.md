@@ -1,8 +1,13 @@
-# Transforming a point set
+# Transforming point data
 
-Point set transformations use the **opposite transform ordering compared to resampling images**.
+A point set, surface mesh, tractogram, or other data that is not an image (ie, not a regularly spaced grid of voxels) requires different transform ordering. These data types have their own dedicated `antsApplyTransformsTo[type]` programs.  
 
-Transform points from fixed to moving space:
+
+## General principles of point set warping
+
+Point data transformations use the **opposite transform ordering compared to resampling images**. 
+
+For example, a list of points to be transformed from fixed to moving space:
 
 ```
 antsApplyTransformsToPoints \
@@ -40,16 +45,19 @@ Thus we use the forward warps to move a point from fixed to moving space, and in
 warps to go the other way.
 
 
-## Point coordinate system
+### Point coordinate system
 
 The input and output to `antsApplyTransformsToPoints` is coordinates **in the LPS+
 physical space** used by ITK / DICOM. This differs from NIFTI coordinates (RAS+). 
-ITK-SNAP, while based on ITK, also uses RAS+ coordinates for points.
+ITK-SNAP, while based on ITK, also uses RAS+ coordinates for points, as does its
+companion tool convert3d.
 
 The units of the coordinates are millimeters.
 
 
-## Input to antsApplyTransformsToPoints
+# ANTs programs for transforming point data
+
+## antsApplyTransformsToPoints
 
 Input to `antsApplyTransformsToPoints` is either a CSV file with physical coordinates, or
 a binary 2D MetaImage file containing the coordinates.
@@ -97,7 +105,7 @@ ants.image_write(points_image, 'points.mha')
 ```
 
 
-## Extracting point coordinates from an image
+### Extracting point coordinates from an image
 
 If you need to generate coordinates from a landmark image, you can use
 `LabelGeometryMeasures`. This will report the centroid of all unique labels in the image.
@@ -124,7 +132,7 @@ LabelGeometryMeasures \
 ```
 
 
-## Translating points from index to physical space
+### Translating points from index to physical space
 
 [ANTsPy](https://github.com/ANTsX/ANTsPy) provides a utility function to convert points from index space to physical space,
 and vice versa. To convert to physical space,
@@ -134,3 +142,36 @@ source_image = ants.image_read('source.nii.gz')
 points_voxel = [[10, 20, 30], [15, 25, 35]]
 points_physical = [ ants.transform_index_to_physical_point(source_image, x) for x in points_voxel ]
 ```
+
+## antsApplyTransformsToGifti
+
+```bash
+antsApplyTransformsToGifti \ 
+  -i lh.pial.surf.gii \
+  -o lh.pial.warped.to.fixed.surf.gii \
+  -t [movingToFixed_0GenericAffine.mat, 1] \
+  -t movingToFixed_1InverseWarp.nii.gz
+```
+
+The input to this program is a GIFTI (.gii) file. FreeSurfer native meshes must be converted by `mris_convert` first. 
+
+For compatibility with other software, this program reads and writes data in RAS+ coordinates. If there is a FreeSurfer "C_RAS" translation in the input, this is applied to the points before warping to put them into physical space.
+
+This program is new, please validate output carefully and report any issues.
+
+
+## antsApplyTransformsToTRX
+
+```bash
+antsApplyTransformsToTRX \ 
+  -i tractogram.trx \
+  -o tractogram.warped.trx \
+  -t [movingToFixed_0GenericAffine.mat, 1] \
+  -t movingToFixed_1InverseWarp.nii.gz 
+```
+
+The input to this program is a [TRX](https://tee-ar-ex.github.io) file.
+
+TRX files store coordinates in RAS+ space. The RAS<->LPS conversion is performed automatically before and after the ANTs transform is applied.
+
+This program is new, and only available when building ANTs from source with ITK 6. It will become part of the main release of ANTs 3. Please validate output carefully and report any issues.
