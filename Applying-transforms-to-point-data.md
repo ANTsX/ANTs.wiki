@@ -146,6 +146,9 @@ points_physical = [ ants.transform_index_to_physical_point(source_image, x) for 
 ## antsApplyTransformsToGifti
 
 ```bash
+
+mris_convert --to-scanner lh.pial lh.pial.surf.gii
+
 antsApplyTransformsToGifti \ 
   -i lh.pial.surf.gii \
   -o lh.pial.warped.to.fixed.surf.gii \
@@ -153,9 +156,9 @@ antsApplyTransformsToGifti \
   -t movingToFixed_1InverseWarp.nii.gz
 ```
 
-The input to this program is a GIFTI (.gii) file. FreeSurfer native meshes must be converted by `mris_convert` first. 
+The input to this program is a GIFTI (.gii) file. FreeSurfer native meshes must be converted by `mris_convert` first, with the `--to-scanner` option to put the coordinates in physical space. 
 
-For compatibility with other software, this program reads and writes data in RAS+ coordinates. If there is a FreeSurfer "C_RAS" translation in the input, this is applied to the points before warping to put them into physical space.
+For compatibility with other software, this program reads and writes data in physical RAS+ coordinates. If you supply a reference image, the program will add metadata for compatibility with `freeview`.
 
 This program is new, please validate output carefully and report any issues.
 
